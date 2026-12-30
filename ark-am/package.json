@@ -1,0 +1,31 @@
+{
+  "name": "ark-am",
+  "version": "1.0.0",
+  "description": "Explore Ark-am’s custom software, mobile and web apps, cloud engineering and product design.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "playwright test",
+    "render:previews": "node scripts/render-previews.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.2.0",
+    "lucide-react": "^0.525.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^4.6.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.4.6"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "ark-am-designs",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm ci && node build.mjs setup",
+    "dev": "node build.mjs dev",
+    "dev:studio": "npm run dev --prefix ark-am-studio -- --port 5220 --strictPort",
+    "dev:original": "npm run dev --prefix ark-am -- --port 5219 --strictPort",
+    "build": "node build.mjs build",
+    "preview": "node build.mjs preview",
+    "list": "node build.mjs list",
+    "test": "npm run test:build && node build.mjs test",
+    "test:build": "node --test tests/*.test.mjs",
+    "test:gallery": "node --test tests/gallery.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "mime-types": "3.0.2",
+    "parse5": "7.3.0",
+    "playwright": "1.66.1"
+  }
+}

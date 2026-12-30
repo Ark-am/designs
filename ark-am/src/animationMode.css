@@ -1,0 +1,130 @@
+/* Don't leave the text hidden if we pause mid-reveal. */
+html[data-motion='lite'] *,
+html[data-motion='lite'] *::before,
+html[data-motion='lite'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-motion='lite'] .more .awaiting-reveal {
+  opacity: 1;
+  transform: none;
+}
+html[data-motion='lite'] :is(.backdrop *, .ground-shadow, .shot-mat img, .story-media img),
+html[data-motion='lite'] .service-art::before {
+  filter: none;
+}
+html[data-motion='lite'] :is(header.compact, .brief),
+html[data-motion='lite'] .contact::backdrop {
+  backdrop-filter: none;
+}
+html[data-motion='lite'] .device {
+  will-change: auto;
+}
+/* Opacity alone keeps the invisible SVG layers animating. */
+#stage.no-hero :is(.ribbons, .flecks, .near),
+#stage.no-streams .streams,
+#stage.no-twists .twists {
+  display: none;
+}
+#stage.no-hero .down svg {
+  animation: none;
+}
+#stage.resting * {
+  animation-play-state: paused !important;
+}
+.service-menu {
+  max-height: min(78svh, 560px);
+  overflow-y: auto;
+}
+.motion-preference {
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #625c59;
+}
+.motion-notice {
+  position: fixed;
+  inset: auto auto max(22px, env(safe-area-inset-bottom)) 2vw;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(480px, 95vw);
+  padding: 13px 11px 13px 19px;
+  background: #19181f;
+  color: var(--paper);
+  border: 1px solid #ffffff30;
+  border-radius: 20px;
+  box-shadow: 0 6px 24px #13142b26;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.motion-notice > svg {
+  flex: none;
+}
+.motion-notice p {
+  color: #ddd9d3;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.motion-notice button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 24px;
+}
+.motion-notice button:hover {
+  background: #ffffff20;
+}
+.motion-notice .retry-motion {
+  font-size: 13px;
+  font-weight: 650;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0 14px;
+}
+.motion-notice .retry-motion:hover {
+  background: #e2e6ff;
+}
+.motion-notice button:focus-visible {
+  outline-color: white;
+}
+@media (max-width: 740px), (max-aspect-ratio: 10/11), (max-height: 540px) {
+  .motion-notice {
+    inset: auto 0 max(12px, env(safe-area-inset-bottom));
+    margin: auto;
+    gap: 5px;
+    padding: 7px 6px 7px 14px;
+    border-radius: 17px;
+    font-size: 13px;
+    width: min(94vw, 405px);
+  }
+  .motion-notice > svg {
+    display: none;
+  }
+  .motion-notice > div {
+    flex: 1;
+  }
+  .motion-notice p {
+    font-size: 12px;
+  }
+  .motion-notice .retry-motion {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 740px) and (max-aspect-ratio: 6/5), (max-aspect-ratio: 10/11) {
+  body:has(#stage:not(.resting)) .motion-notice {
+    bottom: auto;
+    top: 27svh;
+  }
+}
+@media (min-aspect-ratio: 6/5) and (max-height: 540px) {
+  .motion-notice {
+    left: auto;
+    right: 2vw;
+    width: min(51vw, 355px);
+  }
+}

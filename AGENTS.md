@@ -1,0 +1,10 @@
+# Working on Ark-am Designs
+
+- Inspect the working tree, existing app instructions and package files first. Preserve uncommitted work. Never overwrite an existing design without explicit instructions or modify an unrelated design.
+- Give each new design its own URL-safe, root-level folder. Prefer lowercase names with hyphens. Keep its source, assets, package manifest, lockfile, tests and development commands inside that folder. Do not add its dependencies to the root package or reach into another design.
+- Keep every design responsive and usable by keyboard. Check phone and desktop layouts, readable contrast and reduced motion when applicable.
+- Target static hosting under `/designs/<folder>/`. Use relative paths or the framework's public base for assets and client-side navigation. Use a hash router or configure a history router's basename and test direct loads and refreshes. Keep secrets and server-only code out of browser files.
+- Add `design.json` with an accurate name, category, short description and relevant tags. Set the routing mode when needed. Use the build's browser screenshots when available. If supplying a thumbnail, use a real local preview of that design.
+- Rely on automatic discovery. Do not add project lists, new workflow jobs, manual gallery entries or per-design cases in the build scripts. Do not commit generated output, dependencies or test reports.
+- Use Node 22 and run `npm ci` at the root on a fresh checkout. Run the design's own tests and build, then `npm run list`, `npm run test:build`, `npm run build` and `npm run test:gallery`. Serve the finished artifact with `npm run preview`. Verify gallery links, thumbnails, CSS, JS, fonts, images, nested URLs and refresh under the project base. Check browser errors and review the contents of `dist/` for accidental source or sensitive files.
+- Report the checks performed, any limitations and the expected public URL `https://ark-am.github.io/designs/<folder>/`. Distinguish local verification from publication. Do not commit, push or deploy unless authorized.

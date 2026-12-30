@@ -1,0 +1,8 @@
+{
+  "name": "Ark-am Studio",
+  "category": "Agency",
+  "description": "A software studio showcase with nine case studies.",
+  "tags": ["studio", "agency", "software", "case studies"],
+  "sharedMedia": ["projects", "studies", "development.webp"],
+  "routing": "hash"
+}

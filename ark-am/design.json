@@ -1,0 +1,9 @@
+{
+  "name": "Ark-am",
+  "category": "Portfolio",
+  "description": "An interactive 3D tour of Ark-am’s software services.",
+  "tags": ["software", "3D", "interactive", "Three.js"],
+  "dismissPreviewLabel": "Dismiss animation notice",
+  "sharedMedia": ["projects", "studies", "development.webp"],
+  "routing": "hash"
+}
