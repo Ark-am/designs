@@ -7,12 +7,15 @@ One gallery and multiple independent static websites, published together by GitH
 | Gallery | [ark-am.github.io/designs/](https://ark-am.github.io/designs/) |
 | [Original 3D tour](ark-am/README.md) | [ark-am.github.io/designs/ark-am/](https://ark-am.github.io/designs/ark-am/) |
 | [Studio](ark-am-studio/README.md) | [ark-am.github.io/designs/ark-am-studio/](https://ark-am.github.io/designs/ark-am-studio/) |
+| [Ark-am Press](ark-am-press/README.md) | [ark-am.github.io/designs/ark-am-press/](https://ark-am.github.io/designs/ark-am-press/) |
 
-Both current sites use React 19, TypeScript and Vite. Each serves its own case studies at `#/projects/<slug>`. Inquiries open a draft in the visitor’s email app. Visitors can also use Ark-am’s hosted contact form.
+Ark-am Press takes its visual style from skate zines. Try the interactive [Ark-Link case study](https://ark-am.github.io/designs/ark-am-press/#/projects/ark-link) or browse the [engineering blog](https://ark-am.github.io/designs/ark-am-press/#/blog).
+
+All three sites use React 19 and Vite. The 3D tour and Studio use TypeScript, and Press uses JavaScript with JSX. Each site serves its case studies at `#/projects/<slug>`. Inquiries open a draft in the visitor’s email app. The 3D tour and Studio also link to Ark-am’s hosted contact form.
 
 ## Run locally
 
-Use Node 22 and npm. On a fresh clone, run `npm ci` at the root for the gallery tools, then `npm run dev`. The first build installs each app's dependencies from its own folder.
+Use Node 22 and npm. On Windows, use a checkout in WSL for the combined build and its tests, which rely on Unix paths and symlinks. On a fresh clone, run `npm ci` at the root for the gallery tools, then `npm run dev`. The first build installs each app's dependencies from its own folder.
 
 | Root command | Result |
 | --- | --- |
@@ -23,7 +26,7 @@ Use Node 22 and npm. On a fresh clone, run `npm ci` at the root for the gallery 
 | `npm run setup` | Install root and project dependencies without building. |
 | `npm run test:build` | Test discovery, file filtering, path handling and failed builds. |
 | `npm run test:gallery` | After a build, use Chrome or Playwright Chromium to check links, controls, responsive layouts and history routing. |
-| `npm test` | Run the build tests and each package site's test script. Use `npm run setup` or build first. Both current Playwright suites use Chrome. |
+| `npm test` | Run the build tests and each package site's test script. Use `npm run setup` or build first. The Playwright suites use Chrome by default. |
 
 Set `PORT` to change a gallery server's port. The gallery opens demos on the current host. Its copy buttons always copy the public GitHub Pages URLs.
 
@@ -31,12 +34,18 @@ For offline development after setup, `npm run build -- --skip-install` and `npm 
 
 ### Work on a single design
 
-For the original 3D tour, use `npm run dev:original` on [port 5219](http://127.0.0.1:5219/). For Studio, use `npm run dev:studio` on [port 5220](http://127.0.0.1:5220/). After setup, run them in separate terminals to compare them side by side.
+After setup, run these commands from the repository root in separate terminals to compare designs side by side.
 
-For either existing site, change into its own folder and use the following commands independently. Stop a running development server before reinstalling dependencies or starting a combined build.
+| Design | Command | Local URL |
+| --- | --- | --- |
+| Original 3D tour | `npm run dev:original` | [127.0.0.1:5219](http://127.0.0.1:5219/) |
+| Studio | `npm run dev:studio` | [127.0.0.1:5220](http://127.0.0.1:5220/) |
+| Ark-am Press | `npm run dev --prefix ark-am-press -- --port 5221 --strictPort` | [localhost:5221](http://localhost:5221/) |
+
+You can also work inside any design folder. For example, to run Press on its own, use the commands below. Stop the development server before reinstalling dependencies or starting a combined build.
 
 ```sh
-cd ark-am-studio
+cd ark-am-press
 npm ci
 npm run dev
 # Stop the dev server before continuing.
@@ -45,7 +54,7 @@ npm run build
 npm run preview
 ```
 
-An individual Vite build checks TypeScript and writes that project's own `dist/`. For a plain site, serve the folder with a static HTTP server or use the root development command. No compilation is required.
+Each Vite build writes that project's own `dist/`. The 3D tour and Studio also run TypeScript checks. For a plain site, serve the folder with a static HTTP server or use the root development command. No compilation is required.
 
 ## How the repository works
 
@@ -57,9 +66,9 @@ An individual Vite build checks TypeScript and writes that project's own `dist/`
 
 ### Keeping the gallery lightweight
 
-Both designs load case-study JavaScript and CSS when a study opens. The 3D tour waits until visitors approach each photo, and Studio loads project covers as the grid approaches the viewport. Gallery thumbnails use a 1440 × 900 layout captured at 1152 × 720, twice the desktop card size.
+The 3D tour and Studio load case-study JavaScript and CSS when a study opens. The 3D tour waits until visitors approach each photo, and Studio loads project covers as the grid approaches the viewport. Gallery thumbnails use a 1440 × 900 layout captured at 1152 × 720, twice the desktop card size.
 
-The two Vite apps opt in to sharing identical public images through `"sharedMedia": ["projects", "studies", "development.webp"]` in `design.json`. The combined build compares the paths and contents, placing each unique collection under `dist/assets/media/<hash>/`. Both sites can use the same cached URLs. Changing one collection gives it a separate path. Always publish the entire root `dist/` together.
+The 3D tour and Studio share identical public images through `"sharedMedia": ["projects", "studies", "development.webp"]` in `design.json`. The combined build compares the paths and contents, placing each unique collection under `dist/assets/media/<hash>/`. Both sites can use the same cached URLs. Changing one collection gives it a separate path. Press keeps its images in its own folder. Always publish the entire root `dist/` together.
 
 This feature is optional. Only list image files or image-only directories directly inside `public/` when the app prefixes those URLs with `import.meta.env.VITE_SHARED_MEDIA || './'`. For individual builds that variable is unset, so local URLs and independent builds still work. Ordinary designs need no shared media configuration.
 
