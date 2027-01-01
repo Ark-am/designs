@@ -1,0 +1,7 @@
+{
+  "name": "Ark-am Press",
+  "category": "Agency",
+  "description": "A skate zine take on Ark-am’s software services, case studies and engineering blog, complete with an interactive retro computer.",
+  "tags": ["software", "portfolio", "retro", "illustration", "skate", "blog"],
+  "routing": "hash"
+}
